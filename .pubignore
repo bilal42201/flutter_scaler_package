@@ -1,2 +1,16 @@
-# Internal analysis artifacts — not for pub.dev publication.
+# Build and test artifacts — never publish these.
+build/
+**/build/
+.dart_tool/
+coverage/
+
+# Generated API docs (pub.dev generates its own).
+doc/
+
+# IDE and OS files.
+.idea/
+*.iml
+.DS_Store
+
+# Internal analysis artifacts.
 flutter_adaptive_scaler_Package_Analysis.pdf

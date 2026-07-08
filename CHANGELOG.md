@@ -4,7 +4,7 @@
 
 * Pub.dev readiness release targeting a full 160/160 package score.
 * Added `platforms`, `issue_tracker`, and cleaned up `pubspec.yaml` metadata for pub.dev.
-* Added `.pubignore` to exclude internal analysis artifacts from publication.
+* Added `.pubignore` to exclude build artifacts, generated docs, and internal analysis files from publication.
 * Formatted all Dart sources to satisfy the pub.dev static analysis formatter checks.
 * Updated README and example project version references to `^1.2.0`.
 
