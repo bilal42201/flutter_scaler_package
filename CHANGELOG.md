@@ -1,33 +1,16 @@
 # CHANGELOG
 
-## 1.2.0
+## 1.0.4
 
-* Pub.dev readiness release targeting a full 160/160 package score.
-* Added `platforms`, `issue_tracker`, and cleaned up `pubspec.yaml` metadata for pub.dev.
-* Added `.pubignore` to exclude build artifacts, generated docs, and internal analysis files from publication.
-* Formatted all Dart sources to satisfy the pub.dev static analysis formatter checks.
-* Updated README and example project version references to `^1.2.0`.
-
-## 1.1.1
-
-* Added validation to reject non-positive `baseWidth` and `baseHeight` values.
-* Updated the Flutter SDK constraint to `>=3.0.0`.
-* Expanded tests for `MaterialApp.builder`, `ScalerScope.maybeOf`, and base dimension validation.
-* Renamed the test entry file to `flutter_adaptive_scaler_test.dart`.
-* Updated the example app to use the recommended `MaterialApp.builder` setup.
-* Added a live scale info card in the example to demonstrate `ScalerScope.of(context)`.
-* Aligned the example project dependencies and documentation with package v1.1.1.
-
-## 1.1.0
-
-* Replaced the global singleton with `ScalerScope` and `ScalerBinding` so nested scalers no longer overwrite each other.
-* Added `ScalerData`, `ScalerScope`, and `ScalerScopeHost` for scoped, inherited scaling state.
-* Added `FlutterAdaptiveScaler` as the primary widget name; `FlutterScaler` remains as a backward-compatible alias.
-* Added `ScalerConfig.isInitialized` and clear `FlutterError` messages when extensions are used outside a scaler tree.
-* Switched to `MediaQuery.sizeOf` for more reliable screen size reads.
-* Lowered the Dart SDK constraint to `^3.0.0` for wider adoption.
-* Rewrote the README with correct package name, import path, and setup examples.
-* Added widget tests for resize behavior, nested scalers, and uninitialized extension usage.
+* Fixed `LateInitializationError` when extensions are used outside a scaler tree.
+* Replaced global singleton with `ScalerScope` so nested scalers no longer overwrite each other.
+* Added `FlutterAdaptiveScaler` widget (`FlutterScaler` remains as alias).
+* Added `ScalerConfig.isInitialized` and clearer error messages.
+* Lowered Dart SDK constraint to `^3.0.0`.
+* Fixed README package name, import path, and setup examples.
+* Updated example app to recommended `MaterialApp.builder` setup.
+* Added widget tests and pub.dev metadata (`platforms`, `issue_tracker`, screenshots).
+* Added `.pubignore` to exclude build artifacts from publication.
 
 ## 1.0.3
 

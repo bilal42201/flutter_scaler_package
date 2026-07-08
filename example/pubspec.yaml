@@ -2,7 +2,7 @@ name: flutter_adaptive_scaler_example
 description: "Demo app for the flutter_adaptive_scaler package."
 publish_to: 'none'
 
-version: 1.2.0+1
+version: 1.0.4+1
 
 environment:
   sdk: ^3.0.0

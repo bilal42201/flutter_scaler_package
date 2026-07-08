@@ -24,7 +24,7 @@ Add `flutter_adaptive_scaler` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_adaptive_scaler: ^1.2.0
+  flutter_adaptive_scaler: ^1.0.4
 ```
 
 Import the package:

@@ -28,7 +28,7 @@ flutter_adaptive_scaler:
 When using the published package instead, replace that with:
 
 ```yaml
-flutter_adaptive_scaler: ^1.2.0
+flutter_adaptive_scaler: ^1.0.4
 ```
 
 ## Project structure
