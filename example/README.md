@@ -1,16 +1,38 @@
-# flutter_scaler_example
+# Flutter Adaptive Scaler Example
 
-A new Flutter project.
+Demo dashboard for the [`flutter_adaptive_scaler`](https://pub.dev/packages/flutter_adaptive_scaler) package.
 
-## Getting Started
+## What it demonstrates
 
-This project is a starting point for a Flutter application.
+- Recommended `MaterialApp.builder` setup
+- Responsive extensions: `.w`, `.h`, `.sp`, `.r`, `.i`, `.p`
+- Live scale info card using `ScalerScope.of(context)`
+- Real-time updates when resizing the window or rotating a device
 
-A few resources to get you started if this is your first Flutter project:
+## Run locally
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+From this `example` folder:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+flutter run
+```
+
+The example depends on the local package via:
+
+```yaml
+flutter_adaptive_scaler:
+  path: ../
+```
+
+When using the published package instead, replace that with:
+
+```yaml
+flutter_adaptive_scaler: ^1.2.0
+```
+
+## Project structure
+
+- `lib/main.dart` — demo dashboard and scaler setup
+- `assets/images/` — banner and profile images used in the UI
+- `assets/fonts/` — Google Sans font files

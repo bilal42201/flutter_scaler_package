@@ -2,8 +2,8 @@ import 'scaler_config.dart';
 
 /// Extension on [num] to provide easy scaling methods for building responsive UIs.
 ///
-/// These extensions allow you to define dimensions in terms of the base design size
-/// and automatically scale them according to the actual screen dimensions.
+/// These extensions read from the nearest [ScalerScope] via [ScalerConfig].
+/// Wrap your app with [FlutterAdaptiveScaler] before using them.
 extension ScalerExtensions on num {
   /// Scaled width based on the current screen width relative to the base design width.
   ///

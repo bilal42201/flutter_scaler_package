@@ -1,56 +1,65 @@
-import 'dart:math';
 import 'package:flutter/widgets.dart';
+
+import 'scaler_scope.dart';
 
 /// A configuration class for managing scaling factors and screen dimensions.
 ///
-/// This class stores the base design dimensions and provides the current
-/// scaling factors for width, height, and text based on the screen size.
+/// This class exposes the active [ScalerData] from the nearest [ScalerScope].
+/// Prefer wrapping your app with [FlutterAdaptiveScaler] instead of calling
+/// [init] directly.
 class ScalerConfig {
-  static final ScalerConfig _instance = ScalerConfig._internal();
-  factory ScalerConfig() => _instance;
-  ScalerConfig._internal();
+  ScalerConfig._();
 
-  static late double _baseWidth;
-  static late double _baseHeight;
-  static late double _currentWidth;
-  static late double _currentHeight;
+  /// Whether a [ScalerScope] is currently active.
+  static bool get isInitialized => ScalerBinding.isInitialized;
 
-  /// The horizontal scale factor (currentWidth / baseWidth).
-  static double get scaleWidth => _currentWidth / _baseWidth;
+  /// The horizontal scale factor (`currentWidth / baseWidth`).
+  static double get scaleWidth => ScalerBinding.current.scaleWidth;
 
-  /// The vertical scale factor (currentHeight / baseHeight).
-  static double get scaleHeight => _currentHeight / _baseHeight;
+  /// The vertical scale factor (`currentHeight / baseHeight`).
+  static double get scaleHeight => ScalerBinding.current.scaleHeight;
 
-  /// The text scale factor, which uses the minimum of [scaleWidth] and [scaleHeight].
-  /// This ensures that text scales proportionally without overflowing on one dimension.
-  static double get scaleText => min(scaleWidth, scaleHeight);
+  /// The text scale factor (`min(scaleWidth, scaleHeight)`).
+  static double get scaleText => ScalerBinding.current.scaleText;
 
-  /// Initializes the scaler with base dimensions and the current screen size.
+  /// Returns the current screen width.
+  static double get currentWidth => ScalerBinding.current.currentWidth;
+
+  /// Returns the current screen height.
+  static double get currentHeight => ScalerBinding.current.currentHeight;
+
+  /// Initializes scaling for tests or manual setup without widgets.
   ///
-  /// [baseWidth] and [baseHeight] are usually the dimensions from your design (e.g., 375x812).
-  /// [currentSize] is the actual size of the device screen or window.
+  /// In production code, use [FlutterAdaptiveScaler] instead.
+  @visibleForTesting
   static void init({
     required double baseWidth,
     required double baseHeight,
     required Size currentSize,
   }) {
-    _baseWidth = baseWidth;
-    _baseHeight = baseHeight;
-    _currentWidth = currentSize.width;
-    _currentHeight = currentSize.height;
+    ScalerBinding.clear();
+    ScalerBinding.push(
+      ScalerData(
+        baseWidth: baseWidth,
+        baseHeight: baseHeight,
+        currentWidth: currentSize.width,
+        currentHeight: currentSize.height,
+      ),
+    );
   }
 
-  /// Updates the current screen dimensions.
+  /// Updates the current screen dimensions for the active scope.
   ///
-  /// This is called when the device orientation changes or the window is resized.
+  /// This is primarily used by tests. [FlutterAdaptiveScaler] updates scope data
+  /// automatically when the screen size changes.
+  @visibleForTesting
   static void updateSize(Size size) {
-    _currentWidth = size.width;
-    _currentHeight = size.height;
+    final current = ScalerBinding.current;
+    ScalerBinding.pop();
+    ScalerBinding.push(current.withSize(size));
   }
 
-  /// Returns the current screen width.
-  static double get currentWidth => _currentWidth;
-
-  /// Returns the current screen height.
-  static double get currentHeight => _currentHeight;
+  /// Clears any active scaling state. Intended for tests only.
+  @visibleForTesting
+  static void reset() => ScalerBinding.clear();
 }

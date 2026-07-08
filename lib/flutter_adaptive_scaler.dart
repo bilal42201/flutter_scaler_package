@@ -3,8 +3,9 @@
 /// FlutterAdaptiveScaler automatically scales fonts, sizes, padding, icons, radius,
 /// and all UI elements for every screen size, device, orientation,
 /// and web/desktop window resizing.
-library flutter_adaptive_scaler;
+library;
 
 export 'src/scaler_config.dart';
 export 'src/scaler_extensions.dart';
+export 'src/scaler_scope.dart';
 export 'src/scaler_widget.dart';

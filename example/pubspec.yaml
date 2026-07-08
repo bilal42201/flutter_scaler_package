@@ -1,12 +1,12 @@
-name: flutter_scaler_example
-description: "Example application for the flutter_scaler package."
+name: flutter_adaptive_scaler_example
+description: "Demo app for the flutter_adaptive_scaler package."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.2.0+1
 
 environment:
-  sdk: '>=3.10.7 <4.0.0'
-  flutter: ">=1.17.0"
+  sdk: ^3.0.0
+  flutter: ">=3.0.0"
 
 dependencies:
   flutter:
@@ -17,7 +17,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

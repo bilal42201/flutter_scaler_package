@@ -10,21 +10,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FlutterScaler(
-      builder: (context, child) => MaterialApp(
-        title: 'Flutter Scaler Pro',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF6366F1),
-            primary: const Color(0xFF6366F1),
-            secondary: const Color(0xFFEC4899),
-          ),
-          fontFamily: 'Google Sans',
-          useMaterial3: true,
+    return MaterialApp(
+      title: 'Flutter Adaptive Scaler Demo',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF6366F1),
+          primary: const Color(0xFF6366F1),
+          secondary: const Color(0xFFEC4899),
         ),
-        home: const DashboardScreen(),
+        fontFamily: 'Google Sans',
+        useMaterial3: true,
       ),
+      builder: (context, child) => FlutterAdaptiveScaler(
+        baseWidth: 375,
+        baseHeight: 812,
+        child: child ?? const SizedBox.shrink(),
+      ),
+      home: const DashboardScreen(),
     );
   }
 }
@@ -34,6 +37,8 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scaler = ScalerScope.of(context);
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       body: CustomScrollView(
@@ -68,7 +73,8 @@ class DashboardScreen extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 35.r,
-                          backgroundImage: const AssetImage('assets/images/profile.png'),
+                          backgroundImage:
+                              const AssetImage('assets/images/profile.png'),
                           backgroundColor: Colors.white,
                         ),
                         SizedBox(width: 15.w),
@@ -103,6 +109,8 @@ class DashboardScreen extends StatelessWidget {
             padding: EdgeInsets.all(20.p),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
+                _ScaleInfoCard(scaler: scaler),
+                SizedBox(height: 20.h),
                 Text(
                   'Quick Statistics',
                   style: TextStyle(
@@ -118,21 +126,18 @@ class DashboardScreen extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     children: [
                       _buildStatCard(
-                        context,
                         'Revenue',
                         '\$12,450',
                         Icons.payments_outlined,
                         const Color(0xFF6366F1),
                       ),
                       _buildStatCard(
-                        context,
                         'New Project',
                         '86',
                         Icons.rocket_launch_outlined,
                         const Color(0xFFEC4899),
                       ),
                       _buildStatCard(
-                        context,
                         'Team Growth',
                         '+12%',
                         Icons.trending_up_outlined,
@@ -162,7 +167,8 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(BuildContext context, String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+      String title, String value, IconData icon, Color color) {
     return Container(
       width: 150.w,
       margin: EdgeInsets.only(right: 15.w),
@@ -209,9 +215,27 @@ class DashboardScreen extends StatelessWidget {
   }
 
   Widget _buildActivityTile(int index) {
-    final titles = ['UI Design Update', 'Marketing Meeting', 'Client Review', 'Bug Squash', 'Feature Launch'];
-    final subtitles = ['2 hours ago', '4 hours ago', 'Yesterday', '2 days ago', 'Last week'];
-    final colors = [Colors.blue, Colors.orange, Colors.purple, Colors.red, Colors.green];
+    final titles = [
+      'UI Design Update',
+      'Marketing Meeting',
+      'Client Review',
+      'Bug Squash',
+      'Feature Launch'
+    ];
+    final subtitles = [
+      '2 hours ago',
+      '4 hours ago',
+      'Yesterday',
+      '2 days ago',
+      'Last week'
+    ];
+    final colors = [
+      Colors.blue,
+      Colors.orange,
+      Colors.purple,
+      Colors.red,
+      Colors.green
+    ];
 
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
@@ -280,17 +304,18 @@ class DashboardScreen extends StatelessWidget {
                 'Responsive Engine Active',
                 style: TextStyle(color: Colors.white, fontSize: 14.sp),
               ),
-              Icon(Icons.check_circle, color: const Color(0xFF10B981), size: 18.i),
+              Icon(Icons.check_circle,
+                  color: const Color(0xFF10B981), size: 18.i),
             ],
           ),
           SizedBox(height: 10.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _statusIndicator('iOS', true),
-              _statusIndicator('Android', true),
-              _statusIndicator('Web', true),
-              _statusIndicator('Desktop', true),
+              _statusIndicator('iOS'),
+              _statusIndicator('Android'),
+              _statusIndicator('Web'),
+              _statusIndicator('Desktop'),
             ],
           ),
         ],
@@ -298,13 +323,95 @@ class DashboardScreen extends StatelessWidget {
     );
   }
 
-  Widget _statusIndicator(String label, bool active) {
+  Widget _statusIndicator(String label) {
     return Column(
       children: [
         Text(label, style: TextStyle(color: Colors.white60, fontSize: 10.sp)),
         SizedBox(height: 4.h),
-        Container(width: 8.w, height: 8.h, decoration: const BoxDecoration(color: Color(0xFF10B981), shape: BoxShape.circle)),
+        Container(
+          width: 8.w,
+          height: 8.h,
+          decoration: const BoxDecoration(
+            color: Color(0xFF10B981),
+            shape: BoxShape.circle,
+          ),
+        ),
       ],
+    );
+  }
+}
+
+class _ScaleInfoCard extends StatelessWidget {
+  const _ScaleInfoCard({required this.scaler});
+
+  final ScalerData scaler;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(16.p),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEEF2FF),
+        borderRadius: BorderRadius.circular(16.r),
+        border:
+            Border.all(color: const Color(0xFF6366F1).withValues(alpha: 0.2)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.aspect_ratio,
+                  color: const Color(0xFF6366F1), size: 20.i),
+              SizedBox(width: 8.w),
+              Text(
+                'Live Scale Info',
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.bold,
+                  color: const Color(0xFF312E81),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          _infoRow('Screen',
+              '${scaler.currentWidth.toStringAsFixed(0)} x ${scaler.currentHeight.toStringAsFixed(0)}'),
+          _infoRow('Design base',
+              '${scaler.baseWidth.toStringAsFixed(0)} x ${scaler.baseHeight.toStringAsFixed(0)}'),
+          _infoRow('Width scale', scaler.scaleWidth.toStringAsFixed(2)),
+          _infoRow('Height scale', scaler.scaleHeight.toStringAsFixed(2)),
+          _infoRow('Text scale', scaler.scaleText.toStringAsFixed(2)),
+          SizedBox(height: 8.h),
+          Text(
+            'Resize the window or rotate the device to see values update.',
+            style: TextStyle(fontSize: 12.sp, color: const Color(0xFF4338CA)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _infoRow(String label, String value) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: 6.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label,
+              style:
+                  TextStyle(fontSize: 13.sp, color: const Color(0xFF4338CA))),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF312E81),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
