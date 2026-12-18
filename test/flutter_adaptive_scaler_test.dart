@@ -141,6 +141,33 @@ void main() {
       expect(ScalerConfig.scaleWidth, closeTo(innerData.scaleWidth, 0.0001));
     });
 
+    testWidgets('updating the outer scaler preserves the active inner scale',
+        (tester) async {
+      Widget tree(double width, {bool nested = true}) {
+        return MediaQuery(
+          data: const MediaQueryData(size: Size(400, 800)),
+          child: FlutterAdaptiveScaler(
+            baseWidth: width,
+            child: nested
+                ? const FlutterAdaptiveScaler(
+                    baseWidth: 200,
+                    child: SizedBox(),
+                  )
+                : const SizedBox(),
+          ),
+        );
+      }
+
+      await tester.pumpWidget(tree(100));
+      expect(1.w, 2);
+      await tester.pumpWidget(tree(80));
+      expect(1.w, 2);
+      await tester.pumpWidget(tree(80, nested: false));
+      expect(1.w, 5);
+      await tester.pumpWidget(const SizedBox());
+      expect(ScalerConfig.isInitialized, isFalse);
+    });
+
     testWidgets('FlutterScaler alias works', (tester) async {
       await tester.pumpWidget(
         const FlutterScaler(

@@ -102,14 +102,20 @@ class ScalerScope extends InheritedWidget {
   bool updateShouldNotify(ScalerScope oldWidget) => data != oldWidget.data;
 }
 
+// Each host owns a distinct entry, even when two scopes have identical data.
+class _ScaleEntry {
+  _ScaleEntry(this.data);
+
+  ScalerData data;
+}
+
 /// Maintains a stack of active [ScalerData] for extension-based scaling.
 ///
-/// Each nested [ScalerScope] pushes its data while building and pops on dispose,
-/// so inner scalers do not overwrite outer ones.
+/// Hosts update their own entry without changing the order of nested scopes.
 class ScalerBinding {
   ScalerBinding._();
 
-  static final List<ScalerData> _stack = <ScalerData>[];
+  static final List<_ScaleEntry> _stack = <_ScaleEntry>[];
 
   /// Whether any [ScalerScope] is currently active.
   static bool get isInitialized => _stack.isNotEmpty;
@@ -127,11 +133,11 @@ class ScalerBinding {
         '  )',
       );
     }
-    return _stack.last;
+    return _stack.last.data;
   }
 
   /// Pushes [data] onto the active scope stack.
-  static void push(ScalerData data) => _stack.add(data);
+  static void push(ScalerData data) => _stack.add(_ScaleEntry(data));
 
   /// Removes the topmost scope from the stack.
   static void pop() {
@@ -164,24 +170,24 @@ class ScalerScopeHost extends StatefulWidget {
 }
 
 class _ScalerScopeHostState extends State<ScalerScopeHost> {
+  late final _ScaleEntry _entry;
+
   @override
   void initState() {
     super.initState();
-    ScalerBinding.push(widget.data);
+    _entry = _ScaleEntry(widget.data);
+    ScalerBinding._stack.add(_entry);
   }
 
   @override
   void didUpdateWidget(ScalerScopeHost oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.data != widget.data) {
-      ScalerBinding.pop();
-      ScalerBinding.push(widget.data);
-    }
+    _entry.data = widget.data;
   }
 
   @override
   void dispose() {
-    ScalerBinding.pop();
+    ScalerBinding._stack.remove(_entry);
     super.dispose();
   }
 

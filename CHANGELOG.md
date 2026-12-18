@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Unreleased
+
+* Preserve the inner scale when the outer scaler changes and restore the
+  updated outer scale when the inner widget is removed.
+
 ## 1.0.4
 
 * Fixed `LateInitializationError` when extensions are used outside a scaler tree.
