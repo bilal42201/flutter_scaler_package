@@ -18,3 +18,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos lib test
       - run: flutter test --no-pub
+      - name: Install dashboard dependencies
+        working-directory: example
+        run: flutter pub get
+      - name: Build the web dashboard including bundled assets
+        working-directory: example
+        run: flutter build web --release --no-pub
