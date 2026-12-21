@@ -2,7 +2,7 @@ name: flutter_adaptive_scaler
 description: >
   Automatically scale fonts, sizes, padding, icons, and UI elements across all
   devices, orientations, and platforms with real-time responsiveness.
-version: 1.0.4
+version: 1.0.5
 repository: https://github.com/greelogix/flutter_scaler_package
 homepage: https://github.com/greelogix/flutter_scaler_package
 issue_tracker: https://github.com/greelogix/flutter_scaler_package/issues
