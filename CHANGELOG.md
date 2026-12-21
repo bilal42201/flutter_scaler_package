@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 1.0.5
 
 * Preserve the inner scale when the outer scaler changes and restore the
   updated outer scale when the inner widget is removed.
