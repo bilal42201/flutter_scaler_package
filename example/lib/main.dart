@@ -396,8 +396,10 @@ class _ScaleInfoCard extends StatelessWidget {
   Widget _infoRow(String label, String value) {
     return Padding(
       padding: EdgeInsets.only(bottom: 6.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 8,
+        runSpacing: 4,
         children: [
           Text(label,
               style:
